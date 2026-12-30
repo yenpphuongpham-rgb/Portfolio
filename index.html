@@ -171,6 +171,17 @@ img[data-icon][hidden]{display:none!important}
 .marquee span{letter-spacing:calc(.1em - 2px)!important}
 .contact-inner{flex-direction:column;display:flex;align-items:center;gap:24px}
 .contact h2{white-space:nowrap;max-width:none!important;width:auto;margin:0;text-align:center;font-size:clamp(22px,5.5vw,64px)!important;letter-spacing:calc(.07em - 2px)!important}
+  /* Vị trí icon trên màn hình ngang */
+.tool.t1{left:-17%; top:15%;}     /* Photoshop */
+.tool.t2{right:-14%; top:44%;}   /* Illustrator */
+.tool.t3{left:-7%; bottom:8%;}   /* Figma */
+
+/* Vị trí icon trên màn hình dọc (điện thoại) */
+@media (max-width:700px), (orientation:portrait){
+  .tool.t1{left:-14%;}
+  .tool.t2{right:-12%;}
+  .tool.t3{left:-12%;}
+}
 </style>
 </head>
 <body>
