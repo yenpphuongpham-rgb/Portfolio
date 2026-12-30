@@ -189,9 +189,13 @@ img[data-icon][hidden]{display:none!important}
 /* Hạ ô Photoshop xuống */
 .tool.t1{top:16%;}
   /* Phóng riêng icon Illustrator và Figma */
-.figure .tool.t2 img[data-icon]{transform:scale(1.35);}
-.figure .tool.t3 img[data-icon]{transform:scale(1.35);}
-.figure .tool.t1 img[data-icon]{width:105%!important; height:105%!important;} /* Photoshop */
+  /* Canh giữa 3 icon */
+.figure .tool img[data-icon]{position:absolute!important; left:50%; top:50%; translate:-50% -50%; max-width:none; margin:0;}
+
+/* Cỡ từng icon */
+.figure .tool.t1 img[data-icon]{width:95%;  height:95%;}   /* Photoshop */
+.figure .tool.t2 img[data-icon]{width:130%; height:130%;}  /* Illustrator */
+.figure .tool.t3 img[data-icon]{width:130%; height:130%;}  /* Figma */
 .figure .tool img[data-icon]{width:130%!important; height:130%!important; max-width:none!important; transform:none!important;}
 .figure .tool img[data-icon]{position:absolute!important; left:50%!important; top:50%!important; translate:-50% -50%!important; margin:0!important;}
 </style>
