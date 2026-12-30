@@ -171,33 +171,9 @@ img[data-icon][hidden]{display:none!important}
 .marquee span{letter-spacing:calc(.1em - 2px)!important}
 .contact-inner{flex-direction:column;display:flex;align-items:center;gap:24px}
 .contact h2{white-space:nowrap;max-width:none!important;width:auto;margin:0;text-align:center;font-size:clamp(22px,5.5vw,64px)!important;letter-spacing:calc(.07em - 2px)!important}
-  /* Vị trí icon trên màn hình ngang */
-.tool.t1{left:-17%; top:15%;}     /* Photoshop */
-.tool.t2{right:-14%; top:44%;}   /* Illustrator */
-.tool.t3{left:-7%; bottom:8%;}   /* Figma */
-
-/* Vị trí icon trên màn hình dọc (điện thoại) */
-@media (max-width:700px), (orientation:portrait){
-  .tool.t1{left:-14%;}
-  .tool.t2{right:-12%;}
-  .tool.t3{left:-12%;}
-}
-  /* Icon to gần sát viền ô */
-.figure .tool img[data-icon]{width:85%; height:85%; max-width:none;}
-.tool{overflow:hidden;}
-
-/* Hạ ô Photoshop xuống */
-.tool.t1{top:16%;}
-  /* Phóng riêng icon Illustrator và Figma */
-  /* Canh giữa 3 icon */
-.figure .tool img[data-icon]{position:absolute!important; left:50%; top:50%; translate:-50% -50%; max-width:none; margin:0;}
-
-/* Cỡ từng icon */
-.figure .tool.t1 img[data-icon]{width:95%;  height:95%;}   /* Photoshop */
-.figure .tool.t2 img[data-icon]{width:130%; height:130%;}  /* Illustrator */
-.figure .tool.t3 img[data-icon]{width:130%; height:130%;}  /* Figma */
-.figure .tool img[data-icon]{width:130%!important; height:130%!important; max-width:none!important; transform:none!important;}
-.figure .tool img[data-icon]{position:absolute!important; left:50%!important; top:50%!important; translate:-50% -50%!important; margin:0!important;}
+#filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+#filters .filter{padding:10px 22px;cursor:pointer}
+#filters .filter[aria-pressed=true]{background:#2f6fff!important;border-color:#8fc0ff!important}
 </style>
 </head>
 <body>
@@ -209,10 +185,10 @@ img[data-icon][hidden]{display:none!important}
 <div class="about" id="about"><h2>About me<span>.</span></h2><p>Hi, my name is Yen. I’m a Graphic Designer with two years of experience in the mobile gaming industry. During this time, I’ve focused on creating engaging visuals, marketing assets, and UI elements that help attract and retain players. I’m passionate about combining aesthetics with user experience, and I’m excited to bring my skills to a dynamic team.</p><a class="btn" href="#work">Explore Work</a></div>
 </section>
 <div class="marquee rev" aria-hidden="true"><div><span>Game Mobile <i>✦</i> Game Mobile <i>✦</i> Game Mobile <i>✦</i> Game Mobile <i>✦</i> Game Mobile <i>✦</i> Game Mobile <i>✦</i> </span><span>Game Mobile <i>✦</i> Game Mobile <i>✦</i> Game Mobile <i>✦</i> Game Mobile <i>✦</i> Game Mobile <i>✦</i> Game Mobile <i>✦</i> </span></div></div>
-<section class="section" id="work"><div class="wrap"><div class="section-head"><h2>Game Mobile<span style="color:var(--blue)">.</span></h2></div><div class="projects" id="grid"></div></div></section>
+<section class="section" id="work"><div class="wrap"><div class="section-head"><h2>Game Mobile<span style="color:var(--blue)">.</span></h2></div><div class="filters" id="filters"></div><div class="projects" id="grid"></div></div></section>
 <div class="marquee " aria-hidden="true"><div><span>Branding <i>✦</i> Branding <i>✦</i> Branding <i>✦</i> Branding <i>✦</i> Branding <i>✦</i> Branding <i>✦</i> </span><span>Branding <i>✦</i> Branding <i>✦</i> Branding <i>✦</i> Branding <i>✦</i> Branding <i>✦</i> Branding <i>✦</i> </span></div></div>
 <section class="section" id="branding"><div class="wrap"><div class="section-head"><h2>Branding<span style="color:var(--blue)">.</span></h2></div><!-- Thêm nội dung Branding vào đây --><p class="intro">Coming soon.</p></div></section>
-<section class="contact" id="contact"><div class="wrap contact-inner"><h2>Let's work together.</h2><div class="contact-actions"><a class="btn secondary" href="https://www.behance.net/yenphamphuong" target="_blank" rel="noopener">View my Behance</a></div></div><a class="to-top" href="#home" aria-label="Back to top">↑</a></section></main>
+<section class="contact" id="contact"><div class="wrap contact-inner"><h2>Thanks for watching!</h2><div class="contact-actions"><a class="btn secondary" href="https://www.behance.net/yenphamphuong" target="_blank" rel="noopener">View my Behance</a></div></div><a class="to-top" href="#home" aria-label="Back to top">↑</a></section></main>
 <div class="modal" id="box" role="dialog" aria-modal="true" aria-labelledby="bt"><div class="modal-card"><button class="modal-close" id="close" aria-label="Close">✕</button><h2 id="bt"></h2><div id="big"></div></div></div>
 <div id="view" role="dialog" aria-modal="true" aria-label="Screenshot viewer"><img alt="Screenshot"><button class="x" aria-label="Close">✕</button><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button><span id="count"></span></div>
 <div id="glow" aria-hidden="true"></div>
@@ -221,25 +197,25 @@ img[data-icon][hidden]{display:none!important}
 const INFO = {name:"YenPham", bio:"Hi, I’m Yen - A Graphic Designer for mobile games, creating ads banners."};
 const many = (name, from, to) => Array.from({length: to - from + 1}, (_, i) => `${name}${from + i}.jpg`);
 const WORKS = [ // mỗi game là một thư mục
-  {title:"Stickman Defense", img:"images/banner1.jpg", more: many("images/banner", 2, 10)},
-  {title:"Stickman", img:"images/stick1.jpg", more: many("images/stick", 2, 24)},
-  {title:"Stickman Myth", img:"images/myth1.jpg", more: many("images/myth", 2, 7)},
-  {title:"Magic Sand Color", img:"images/shot1.jpg", more: [...many("images/shot", 2, 6), ...many("images/sand", 1, 6)]},
-  {title:"Squishy", img:"images/squishy1.jpg", more: many("images/squishy", 2, 6)},
-  {title:"Supermarket Game", img:"images/wide1.jpg", more: [...many("images/wide", 2, 6), ...many("images/banner", 28, 30)]},
-  {title:"Meow Beats", img:"images/shot13.jpg", more: many("images/shot", 14, 18)},
-  {title:"Fruit Away", img:"images/fruit1.jpg", more: many("images/fruit", 2, 5)},
-  {title:"Guardian War", img:"images/war1.jpg", more: many("images/war", 2, 6)},
-  {title:"Theme Association", img:"images/theme1.jpg", more: many("images/theme", 2, 7)},
-  {title:"Topic Association", img:"images/topic1.jpg", more: many("images/topic", 2, 7)},
-  {title:"Tiny Knightfall", img:"images/knight1.jpg", more: many("images/knight", 2, 16)},
-  {title:"Flow Out", img:"images/flow1.jpg", more: many("images/flow", 2, 6)},
-  {title:"Age Of Gears", img:"images/gears1.jpg", more: many("images/gears", 2, 9)},
-  {title:"Cooking Town", img:"images/cook1.jpg", more: many("images/cook", 2, 9)},
-  {title:"Happy Spa", img:"images/spa1.jpg", more: many("images/spa", 2, 12)},
-  {title:"Icon", img:"images/icon1.jpg", more: many("images/icon", 2, 20)},
-  {title:"Monster Clash", img:"images/clash1.jpg", more: many("images/clash", 2, 6)},
-  {title:"Stickman War", img:"images/swar1.jpg", more: many("images/swar", 2, 6)}
+  {title:"Stickman Defense", cat:"RPG & Action", img:"images/banner1.jpg", more: many("images/banner", 2, 10)},
+  {title:"Stickman", cat:"RPG & Action", img:"images/stick1.jpg", more: many("images/stick", 2, 24)},
+  {title:"Stickman Myth", cat:"RPG & Action", img:"images/myth1.jpg", more: many("images/myth", 2, 7)},
+  {title:"Magic Sand Color", cat:"Puzzle", img:"images/shot1.jpg", more: [...many("images/shot", 2, 6), ...many("images/sand", 1, 6)]},
+  {title:"Squishy", cat:"Puzzle", img:"images/squishy1.jpg", more: many("images/squishy", 2, 6)},
+  {title:"Supermarket Game", cat:"Simulation", img:"images/wide1.jpg", more: [...many("images/wide", 2, 6), ...many("images/banner", 28, 30)]},
+  {title:"Meow Beats", cat:"Music", img:"images/shot13.jpg", more: many("images/shot", 14, 18)},
+  {title:"Fruit Away", cat:"Puzzle", img:"images/fruit1.jpg", more: many("images/fruit", 2, 5)},
+  {title:"Guardian War", cat:"Strategy", img:"images/war1.jpg", more: many("images/war", 2, 6)},
+  {title:"Theme Association", cat:"Puzzle", img:"images/theme1.jpg", more: many("images/theme", 2, 7)},
+  {title:"Topic Association", cat:"Puzzle", img:"images/topic1.jpg", more: many("images/topic", 2, 7)},
+  {title:"Tiny Knightfall", cat:"RPG & Action", img:"images/knight1.jpg", more: many("images/knight", 2, 16)},
+  {title:"Flow Out", cat:"Puzzle", img:"images/flow1.jpg", more: many("images/flow", 2, 6)},
+  {title:"Age Of Gears", cat:"Strategy", img:"images/gears1.jpg", more: many("images/gears", 2, 9)},
+  {title:"Cooking Town", cat:"Simulation", img:"images/cook1.jpg", more: many("images/cook", 2, 9)},
+  {title:"Happy Spa", cat:"Simulation", img:"images/spa1.jpg", more: many("images/spa", 2, 12)},
+  {title:"Icon", cat:"Icons", img:"images/icon1.jpg", more: many("images/icon", 2, 20)},
+  {title:"Monster Clash", cat:"Strategy", img:"images/clash1.jpg", more: many("images/clash", 2, 6)},
+  {title:"Stickman War", cat:"RPG & Action", img:"images/swar1.jpg", more: many("images/swar", 2, 6)}
 ];
 /* ===== HẾT PHẦN CẦN SỬA ===== */
 const $ = id => document.getElementById(id);
@@ -254,8 +230,8 @@ const close = () => $("box").classList.remove("open");
 $("close").onclick = close;
 $("box").onclick = e => { if (e.target === $("box")) close(); };
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("view").classList.contains("open")) close(); });
-function show(){
-  $("grid").replaceChildren(...WORKS.map(w => {
+function show(type = "All"){
+  $("grid").replaceChildren(...WORKS.filter(w => type === "All" || w.cat === type).map(w => {
     const b = document.createElement("button"); b.className = "project";
     b.innerHTML = `<div class="thumb"></div><div class="project-info"><div><h3></h3></div><span class="arrow">↗</span></div>`;
     b.querySelector(".thumb").append(img(w.img, 800, 450, w.title));
@@ -263,6 +239,11 @@ function show(){
     b.onclick = () => { $("bt").textContent = w.title; $("big").replaceChildren(...[w.img, ...(w.more || [])].map(s => img(s, 800, 450, w.title))); $("box").classList.add("open"); $("close").focus(); };
     return b;
   }));
+}
+for (const t of ["All","RPG & Action","Strategy","Puzzle","Simulation","Music","Icons"]) {
+  const f = document.createElement("button"); f.className = "filter"; f.textContent = t;
+  f.onclick = () => { show(t); for (const x of $("filters").children) x.setAttribute("aria-pressed", x === f); };
+  f.setAttribute("aria-pressed", t === "All"); $("filters").append(f);
 }
 show();
 let cur = 0;
